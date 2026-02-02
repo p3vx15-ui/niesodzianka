@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mam pytanie... ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            transition: background-color 0.5s;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            position: relative;
+        }
+        .gif-container {
+            width: 100%;
+            height: 250px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .gif-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 15px;
+        }
+        h1 { color: #d63384; font-size: 24px; margin-bottom: 25px; }
+        .buttons { display: flex; justify-content: center; gap: 20px; min-height: 60px; }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #yesBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+
+        #noBtn {
+            background-color: #ececec;
+            color: #555;
+            position: absolute;
+            z-index: 1000;
+        }
+        
+        #success { display: none; }
+        .success-text { color: #d63384; font-size: 22px; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="questionSection">
+            <div class="gif-container">
+                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndW13NXp5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3ZJ/26n6WywJyh39n1pBu/giphy.gif" alt="Piesek">
+            </div>
+            <h1>Zostaniesz moja Walentynka? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">TAK!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NIE</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <div class="gif-container">
+                <img src="1.jpg">
+            </div>
+            <div class="success-text">DOBRA ODPOWIEDZ! <br> KOCHAM CIE!🥰🐄🔥</div>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // Wyliczanie nowej pozycji, żeby nie uciekał poza ekran
+            const maxX = window.innerWidth - btn.offsetWidth - 30;
+            const maxY = window.innerHeight - btn.offsetHeight - 30;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.backgroundColor = '#ffc1cf';
+        }
+    </script>
+</body>
+</html>
